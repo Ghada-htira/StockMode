@@ -1,0 +1,306 @@
+{
+  "info": {
+    "_postman_id": "eda71fe7-9ab4-4855-8bd0-f137c29999fb",
+    "name": "StockMode",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "53465491",
+    "_collection_link": "https://go.postman.co/collection/53465491-eda71fe7-9ab4-4855-8bd0-f137c29999fb?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Récupérer les statistiques",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/dashboard",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "dashboard"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Afficher produits",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/produit",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "produit"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Consulter produit par id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/produits/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "produits",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Ajouter un produit",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"reference\": \"PULL-GRI-M\",\r\n  \"nom\": \"Pull gris\",\r\n  \"taille\": \"M\",\r\n  \"couleur\": \"Gris\",\r\n  \"prixAchat\": 30.000,\r\n  \"prixVente\": 55.000,\r\n  \"quantite\": 15,\r\n  \"seuilAlerte\": 5,\r\n  \"categorie\": {\r\n    \"id\": 1\r\n  }\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/produits",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "produits"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Modifier produit",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"reference\": \"TSH-BLC-M\",\r\n  \"nom\": \"T-shirt col rond modifié\",\r\n  \"taille\": \"M\",\r\n  \"couleur\": \"Blanc\",\r\n  \"prixAchat\": 12.000,\r\n  \"prixVente\": 32.000,\r\n  \"quantite\": 40,\r\n  \"seuilAlerte\": 10,\r\n  \"categorie\": {\r\n    \"id\": 1\r\n  }\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/produits/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "produits",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Supprimer produit",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/produits/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "produits",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Afficher les catégories",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/categories",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "categories"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Ajouter catégorie",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nom\": \"Accessoires\",\r\n  \"description\": \"Accessoires de mode\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/categories",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "categories"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Enregistrer une sortie de stock valide",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"produitId\": 2,\r\n  \"type\": \"SORTIE\",\r\n  \"quantite\": 2,\r\n  \"motif\": \"Vente en caisse\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/mouvements",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "mouvements"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Refuser une sortie de stock supérieure au stock disponible",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"produitId\": 2,\r\n  \"type\": \"SORTIE\",\r\n  \"quantite\": 50,\r\n  \"motif\": \"Test de stock insuffisant\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/mouvements",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "mouvements"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Consulter l'historique des mouvements",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/mouvements",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "mouvements"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

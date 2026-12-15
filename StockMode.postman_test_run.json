@@ -1,0 +1,264 @@
+{
+	"id": "44e729fc-154d-4363-9548-8a4dd28ec12e",
+	"name": "StockMode",
+	"timestamp": "2026-12-15T17:07:26.709Z",
+	"collection_id": "53465491-eda71fe7-9ab4-4855-8bd0-f137c29999fb",
+	"folder_id": 0,
+	"environment_id": "0",
+	"totalPass": 0,
+	"delay": 0,
+	"persist": true,
+	"status": "finished",
+	"startedAt": "2026-12-15T17:07:25.097Z",
+	"totalFail": 0,
+	"results": [
+		{
+			"id": "1be16075-eba9-4ecf-98b7-f78931e88471",
+			"name": "Récupérer les statistiques",
+			"url": "http://localhost:8080/api/dashboard",
+			"time": 63,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				63
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "8cea6a0a-8aec-44d2-b284-f07baf93b70f",
+			"name": "Afficher produits",
+			"url": "http://localhost:8080/api/produit",
+			"time": 12,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				12
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "766bbc56-f20f-4d49-978b-50156987cf33",
+			"name": "Consulter produit par id",
+			"url": "http://localhost:8080/api/produits/1",
+			"time": 13,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				13
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "39e111a9-9a09-453a-af91-82ff7be5465d",
+			"name": "Ajouter un produit",
+			"url": "http://localhost:8080/api/produits",
+			"time": 19,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				19
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "b32bad90-b198-4ce0-bb7f-4cc00096f6c3",
+			"name": "Modifier produit",
+			"url": "http://localhost:8080/api/produits/1",
+			"time": 22,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				22
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "a9fcab6a-dd10-4d32-b832-5bbe93e74a05",
+			"name": "Supprimer produit",
+			"url": "http://localhost:8080/api/produits/1",
+			"time": 14,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				14
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "8858a727-4bbc-4c2b-b07a-33a57c52009b",
+			"name": "Afficher les catégories",
+			"url": "http://localhost:8080/api/categories",
+			"time": 13,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				13
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "fd350aa1-7a6b-4d48-8043-65f3eb36074f",
+			"name": "Ajouter catégorie",
+			"url": "http://localhost:8080/api/categories",
+			"time": 14,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				14
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "a503a252-f3d5-4165-8385-01f0e9450602",
+			"name": "Enregistrer une sortie de stock valide",
+			"url": "http://localhost:8080/api/mouvements",
+			"time": 61,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				61
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "1a3c9d25-fd17-448c-85ed-80b5d684876b",
+			"name": "Refuser une sortie de stock supérieure au stock disponible",
+			"url": "http://localhost:8080/api/mouvements",
+			"time": 15,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				15
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "6a01ad75-e553-4820-99a4-7a9c2b5d75e2",
+			"name": "Consulter l'historique des mouvements",
+			"url": "http://localhost:8080/api/mouvements",
+			"time": 17,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				17
+			],
+			"allTests": [
+				{}
+			]
+		}
+	],
+	"count": 1,
+	"totalTime": 263,
+	"collection": {
+		"requests": [
+			{
+				"id": "1be16075-eba9-4ecf-98b7-f78931e88471",
+				"method": "GET"
+			},
+			{
+				"id": "8cea6a0a-8aec-44d2-b284-f07baf93b70f",
+				"method": "GET"
+			},
+			{
+				"id": "766bbc56-f20f-4d49-978b-50156987cf33",
+				"method": "GET"
+			},
+			{
+				"id": "39e111a9-9a09-453a-af91-82ff7be5465d",
+				"method": "POST"
+			},
+			{
+				"id": "b32bad90-b198-4ce0-bb7f-4cc00096f6c3",
+				"method": "PUT"
+			},
+			{
+				"id": "a9fcab6a-dd10-4d32-b832-5bbe93e74a05",
+				"method": "DELETE"
+			},
+			{
+				"id": "8858a727-4bbc-4c2b-b07a-33a57c52009b",
+				"method": "GET"
+			},
+			{
+				"id": "fd350aa1-7a6b-4d48-8043-65f3eb36074f",
+				"method": "POST"
+			},
+			{
+				"id": "a503a252-f3d5-4165-8385-01f0e9450602",
+				"method": "POST"
+			},
+			{
+				"id": "1a3c9d25-fd17-448c-85ed-80b5d684876b",
+				"method": "POST"
+			},
+			{
+				"id": "6a01ad75-e553-4820-99a4-7a9c2b5d75e2",
+				"method": "GET"
+			}
+		]
+	}
+}
