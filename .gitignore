@@ -1,0 +1,33 @@
+
+# Angular
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+
+# Java / Maven
+backend/target/
+*.class
+
+# Eclipse
+.metadata/
+.settings/
+*.launch
+
+# VS Code
+.vscode/
+
+# Secrets and environment variables
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Local database backups
+*.sql
+*.sql.gz
