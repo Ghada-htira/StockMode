@@ -1,0 +1,58 @@
+<div class="deux-colonnes">
+  <section>
+    <h3>Nouveau mouvement</h3>
+    <form [formGroup]="form" (ngSubmit)="valider()" class="formulaire une-colonne">
+      <label>Produit
+        <select formControlName="produitId">
+          <option [ngValue]="0" disabled>-- choisir --</option>
+          @for (p of produits(); track p.id) {
+            <option [ngValue]="p.id">
+              {{ p.reference }} — {{ p.nom }} ({{ p.taille }}, {{ p.couleur }}) · stock {{ p.quantite }}
+            </option>
+          }
+        </select>
+      </label>
+
+      <label>Type
+        <select formControlName="type">
+          <option value="ENTREE">ENTREE</option>
+          <option value="SORTIE">SORTIE</option>
+        </select>
+      </label>
+
+      <label>Quantité
+        <input type="number" min="1" formControlName="quantite">
+      </label>
+
+      <label>Motif
+        <input formControlName="motif" placeholder="Réception fournisseur, Vente en caisse...">
+      </label>
+
+      <div><button type="submit" [disabled]="form.invalid">Valider</button></div>
+    </form>
+
+    @if (message(); as m) {
+      <p [class.msg-ok]="m.ok" [class.msg-erreur]="!m.ok" class="message">{{ m.texte }}</p>
+    }
+  </section>
+
+  <section>
+    <h3>Derniers mouvements</h3>
+    <table>
+      <tr><th>Date</th><th>Produit</th><th>Type</th><th>Qté</th><th>Motif</th></tr>
+      @for (h of historique(); track h.id) {
+        <tr>
+          <td>{{ h.dateMouvement | date:'dd/MM/yyyy HH:mm' }}</td>
+          <td>{{ h.produit.reference }}</td>
+          <td [class.entree]="h.type === 'ENTREE'" [class.sortie]="h.type === 'SORTIE'">
+            <b>{{ h.type }}</b>
+          </td>
+          <td>{{ h.quantite }}</td>
+          <td>{{ h.motif }}</td>
+        </tr>
+      } @empty {
+        <tr><td colspan="5">Aucun mouvement.</td></tr>
+      }
+    </table>
+  </section>
+</div>

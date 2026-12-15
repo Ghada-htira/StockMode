@@ -1,0 +1,36 @@
+<h2>Catégories</h2>
+
+<form class="barre" (ngSubmit)="ajouter()">
+  <input name="nom" placeholder="Nom de la catégorie" [(ngModel)]="nouvelle.nom" required>
+  <input name="description" placeholder="Description" [(ngModel)]="nouvelle.description">
+  <button type="submit">+ Ajouter</button>
+</form>
+
+@if (message(); as m) {
+  <p [class.msg-ok]="m.ok" [class.msg-erreur]="!m.ok" class="message">{{ m.texte }}</p>
+}
+
+<table>
+  <tr><th>Nom</th><th>Description</th><th>Actions</th></tr>
+  @for (c of categories(); track c.id) {
+    <tr>
+      @if (enEdition && enEdition.id === c.id) {
+        <td><input name="nomEdit" [(ngModel)]="enEdition.nom"></td>
+        <td><input name="descEdit" [(ngModel)]="enEdition.description"></td>
+        <td class="actions">
+          <button (click)="enregistrer()">Enregistrer</button>
+          <button class="secondaire" (click)="annuler()">Annuler</button>
+        </td>
+      } @else {
+        <td>{{ c.nom }}</td>
+        <td>{{ c.description }}</td>
+        <td class="actions">
+          <button (click)="editer(c)">Modifier</button>
+          <button class="danger" (click)="supprimer(c)">Supprimer</button>
+        </td>
+      }
+    </tr>
+  } @empty {
+    <tr><td colspan="3">Aucune catégorie.</td></tr>
+  }
+</table>

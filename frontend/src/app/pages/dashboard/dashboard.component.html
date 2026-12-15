@@ -1,0 +1,29 @@
+@if (erreur()) {
+  <p class="msg-erreur">{{ erreur() }}</p>
+}
+@if (data(); as d) {
+  <div class="cartes">
+    <div class="carte"><span>Articles</span><b>{{ d.nbProduits }}</b></div>
+    <div class="carte"><span>Pièces en stock</span><b>{{ d.totalPieces }}</b></div>
+    <div class="carte"><span>Valeur du stock</span>
+      <b>{{ d.valeurStock | number:'1.3-3' }} TND</b></div>
+    <div class="carte alerte"><span>Alertes</span><b>{{ d.alertes.length }}</b></div>
+  </div>
+
+  <h3>Articles à réapprovisionner</h3>
+  <table>
+    <tr><th>Référence</th><th>Article</th><th>Stock</th><th>Seuil</th></tr>
+    @for (p of d.alertes; track p.id) {
+      <tr>
+        <td>{{ p.reference }}</td>
+        <td>{{ p.nom }} ({{ p.taille }}, {{ p.couleur }})</td>
+        <td class="rouge">{{ p.quantite }}</td>
+        <td>{{ p.seuilAlerte }}</td>
+      </tr>
+    } @empty {
+      <tr><td colspan="4">Aucune alerte : tout est en stock.</td></tr>
+    }
+  </table>
+} @else if (!erreur()) {
+  <p>Chargement...</p>
+}
